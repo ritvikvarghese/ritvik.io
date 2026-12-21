@@ -1,0 +1,5 @@
+/resume
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/resume/*
+  X-Robots-Tag: noindex, nofollow, noarchive
