@@ -4,379 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Closed loop Chemistry</title>
-<style>@font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(fonts/newsreader-400-latin.woff2) format("woff2")}@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400-latin.woff2) format("woff2")}@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-400-latin.woff2) format("woff2")}:root{--page:#ffffff;--surface:#f2f2f3;--line:#ececee;--line-strong:#dfdfe2;--illo-grey:#c6c6c6;--illo-grey-2:#b3b3b3;--ink:#2c2b31;--text-body:#767676;--text-label:#6e6e6e;--blue-illo:#4c78f5;--blue-illo-deep:#3d64d8;--font-display:Newsreader,Georgia,serif;--font-sans:Inter,system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(0.65, 0, 0.2, 1);--tracking:-0.01em}*{box-sizing:border-box;margin:0;padding:0}body,html{height:100%;background:var(--page)}body{color:var(--ink);font:400 14px/1.5 var(--font-sans);letter-spacing:var(--tracking);-webkit-font-smoothing:antialiased}.cover{height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.cover-text{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,72px)}.label{align-self:flex-start;background:var(--surface);border-left:2px solid var(--blue-illo);padding:3px 12px;font-size:12px;color:var(--text-label)}h1{font:400 clamp(38px, 4.6vw, 68px)/1.1 var(--font-display);letter-spacing:0}.summary{margin-top:18px;max-width:30em;font-size:clamp(15px, 1.25vw, 19px);color:var(--text-body)}.by{font-size:13px;color:var(--text-label)}.cover-art{border-left:1px solid var(--line)}.cover-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:48% 50%}@media screen and (max-width:760px){.cover{grid-template-columns:1fr;grid-template-rows:42svh 1fr}.cover-art{order:-1;border-left:0;border-bottom:1px solid var(--line)}.cover-text{padding:24px 16px;gap:24px}}[hidden]{display:none!important}.nav{position:fixed;right:20px;bottom:20px;display:flex;align-items:center;background:var(--page);border:1px solid var(--line-strong);border-radius:6px;font-size:13px;color:var(--text-label)}.nav button{width:36px;height:34px;border:0;background:0 0;color:var(--ink);font:inherit;cursor:pointer}.nav button:disabled{color:var(--illo-grey);cursor:default}.nav button:focus-visible{outline:2px solid var(--blue-illo);outline-offset:-2px;border-radius:6px}.nav span{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}.path{min-height:100svh;display:flex;flex-direction:column;padding:28px clamp(28px,5vw,72px) 24px}.num{font:400 12px/1.4 var(--font-mono);color:var(--text-label)}h2{width:fit-content;margin-top:2px;font:400 clamp(28px, 2.6vw, 38px)/1.2 var(--font-display)}.copy{margin-top:8px;max-width:1200px;font-size:16px;text-wrap:balance;color:var(--ink)}.note{font-size:13px;color:var(--text-body)}.ask{margin-top:16px;padding-right:130px;font:400 20px/1.35 var(--font-display);color:var(--ink)}.est{color:var(--text-body);fill:var(--text-body)}.thin{display:flex;gap:12px;margin-bottom:26px;list-style:none;font:400 15px/30px var(--font-display)}.thin li{flex:1;min-width:0;border:1px solid var(--illo-grey-2);border-radius:2px;white-space:nowrap;background:var(--page)}.thin a{display:block;height:30px;padding:0 12px;overflow:hidden;color:var(--text-label);text-decoration:none}.thin .on{border-color:var(--blue-illo)}.thin .on a,.thin a:hover{color:var(--ink)}.thin a:focus-visible{outline:2px solid var(--blue-illo);outline-offset:2px}.map{--gap:24px;--rule:var(--illo-grey-2);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gap);margin:auto 0}.flow{display:contents;list-style:none}.flow li{position:relative;grid-row:2;padding:14px;border:1px solid var(--illo-grey-2);border-radius:2px;background:var(--page)}.flow h3{font:400 19px/1.25 var(--font-display)}.flow a{color:inherit;text-decoration:none}.flow a::after{content:"";position:absolute;inset:0}.flow a:focus-visible{outline:0}.flow a:focus-visible::after{outline:2px solid var(--blue-illo);outline-offset:2px}.flow p{margin-top:8px;color:var(--text-label)}.flow .makes{color:var(--ink)}.flow li+li::before{content:"";position:absolute;right:calc(100% + 4px);top:26px;width:calc(var(--gap) - 8px);height:1px;background:var(--rule)}.flow li+li::after{content:"";position:absolute;right:calc(100% + 5px);top:23px;width:6px;height:6px;border:solid var(--rule);border-width:1px 1px 0 0;transform:rotate(45deg)}.loop,.repeat{position:relative;font-size:13px;color:var(--text-label);text-align:center}.repeat{grid-area:1/1/2/6;height:34px;margin:0 calc((100% - 4 * var(--gap))/ 10) 5px;border:solid var(--rule);border-width:1px 1px 0}.repeat span{position:relative;top:-11px;padding:0 10px;background:var(--page)}.repeat::after{content:"";position:absolute;right:-4px;bottom:0;width:6px;height:6px;border:solid var(--rule);border-width:0 1px 1px 0;transform:rotate(45deg)}.loop{grid-row:3;height:10px;margin-top:14px;border:solid var(--rule);border-width:0 1px 1px}.loop span{position:absolute;left:0;right:0;top:16px}@media (min-width:901px){.loop span{left:-20px;right:-20px;white-space:nowrap}}.software{grid-column:1/4}.factory{grid-column:4}.physical{grid-column:5/7}.back,.up{position:relative;grid-row:4;height:58px;margin-top:6px;border:dashed var(--rule)}.back{grid-column:2/7;margin-inline:calc((100% - 4 * var(--gap))/ 10);border-width:0 1px 1px 0;font-size:13px;color:var(--text-label)}.up{justify-self:center;align-self:end;width:1px;height:32px;border-width:0 0 0 1px}.to-software{grid-column:2}.to-factory{grid-column:4}.to-physical{grid-column:5;height:58px}.back span{position:absolute;left:25%;bottom:-10px;padding:0 10px;background:var(--page);transform:translateX(-50%);white-space:nowrap}.up::before{content:"";position:absolute;left:-4px;top:0;width:6px;height:6px;border:solid var(--rule);border-width:1px 0 0 1px;transform:rotate(45deg)}.art{flex:1;min-height:0;display:flex;align-items:center;margin:18px 0 12px}.art svg{display:block;width:100%;max-width:var(--w);height:auto;overflow:visible}.art .tall{display:none}rect{fill:var(--page)}rect.g{stroke:var(--illo-grey-2)}rect.b{stroke:var(--blue-illo);stroke-width:1.25}rect.gap{stroke:var(--illo-grey-2);stroke-dasharray:6 5}.h,.l{fill:none;stroke:var(--illo-grey-2)}.h.b,.l.b{stroke:var(--blue-illo);stroke-width:1.25}.l.hair{stroke:var(--line-strong)}.dash{stroke-dasharray:4 4}.n{font:17px var(--font-display);fill:var(--ink);letter-spacing:0}.m,.w{font:12.5px var(--font-sans);letter-spacing:var(--tracking)}.w{fill:var(--text-label)}.m{fill:var(--ink)}.bul{fill:var(--text-label)}.dot{fill:var(--blue-illo);opacity:0}.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px;border:1px solid var(--line-strong);border-radius:2px;cursor:pointer}.strip div{padding:9px 12px 10px;border-left:1px solid var(--line)}.strip div:first-child{border-left:0}.detail dt,.strip dt{font:400 11px/1.5 var(--font-mono);color:var(--text-label)}.strip dd{font-size:13.5px;line-height:1.4}.build{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:8px;list-style:none;counter-reset:step}.build li{padding-top:10px;border-top:1px solid var(--illo-grey-2);font:400 19px/1.3 var(--font-display);counter-increment:step}.build li::before{content:counter(step);display:block;font:400 12px/1.8 var(--font-mono);color:var(--text-label)}.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}.target{justify-content:center}.target .map{margin:44px 0 40px}.feeds{justify-content:center}.feeds .art{flex:none;margin:36px 0 28px}.big{font-size:clamp(34px, 3.9vw, 56px);line-height:1.1}.big+.copy{margin-top:14px}.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:44px;list-style:none}.sides li{display:flex;flex-direction:column;padding:24px 24px 22px;border:1px solid var(--blue-illo);border-radius:2px;font-size:16px;line-height:1.5}.sides h3{font:400 28px/1.2 var(--font-display)}.sides .kind{margin:4px 0 16px;font-size:14px;color:var(--text-label)}.sides .moves{margin-top:auto;padding-top:22px;font:400 11px/1.5 var(--font-mono);letter-spacing:0}.moves span{margin-right:2px;color:var(--text-label)}.aside{margin:12px 0 50px;padding:12px 16px 14px;border:1px solid var(--illo-grey-2);border-radius:2px}.pair{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin:12px 0 50px}.pair .aside{margin:0}.aside .ref{display:inline-block;margin-top:8px;font:400 11.5px var(--font-mono);color:var(--blue-illo-deep)}@media (max-width:900px){.pair{grid-template-columns:1fr}}.aside h3{font:400 19px/1.25 var(--font-display)}.aside p{margin-top:4px;color:var(--text-body)}.scientists .note{color:var(--text-label)}.scientists{position:relative}.scientists p.now{position:absolute;bottom:24px;font:400 26px/1.3 var(--font-display);color:var(--ink)}@media screen and (max-width:900px){.scientists p.now{position:static;height:0;font-size:22px}}.scientists .three{margin:0 0 8px}.scientists .three li{font-size:17px}.hub{--gap:64px;--rule:var(--illo-grey-2);display:grid;grid-template-columns:1fr 1.15fr 0.85fr;column-gap:var(--gap);margin:auto 0}.hub>div{display:flex;flex-direction:column}.hub ul{flex:1;display:flex;flex-direction:column;gap:12px;list-style:none}.hub h3{height:30px;font:400 14px/1.5 var(--font-sans);color:var(--text-label)}.hub h4{font:400 19px/1.25 var(--font-display)}.hub p{margin-top:6px;color:var(--text-body)}.agents li,.core,.users li{position:relative;border:1px solid var(--rule);border-radius:2px}.users li{flex:1 0 auto;padding:14px 16px}.agents li{flex:1;display:flex;align-items:center;padding:10px 16px}.agents h4{font-size:17px}.agents h3{height:21px}.agents>p{height:30px;margin:0;font-size:13px;color:var(--text-label);white-space:nowrap}.users{padding-top:21px}.core{margin-top:51px;padding:22px 24px}.core h4{font-size:28px}.core ul{justify-content:space-evenly;gap:0;font-size:16px}.core li{padding-top:14px;border-top:1px solid var(--line-strong)}.core::before,.users li::before{content:"";position:absolute;left:calc(100% + 5px);top:50%;width:calc(var(--gap) - 11px);height:1px;background:var(--rule)}.core::after,.users li::after{content:"";position:absolute;left:calc(100% + var(--gap) - 13px);top:calc(50% - 3px);width:6px;height:6px;border:solid var(--rule);border-width:1px 1px 0 0;transform:rotate(45deg)}.core::before{width:calc(var(--gap) - 25px)}.core::after{left:calc(100% + var(--gap) - 27px)}.agents ul{position:relative}.agents ul::before{content:"";position:absolute;left:-15px;top:0;bottom:0;width:7px;border:solid var(--rule);border-width:1px 0 1px 1px}.source{font-size:13px;color:var(--text-label)}.detail{position:fixed;inset:0;z-index:2;width:min(860px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 48px);margin:auto;padding:24px 28px 28px;overflow:auto;background:var(--page);border:1px solid var(--illo-grey-2);outline:0}.detail h2{font-size:26px}.detail dl{display:grid;grid-template-columns:84px 1fr;gap:14px 16px;margin-top:18px;font-size:14.5px}.detail dt{padding-top:3px}@media screen and (max-width:900px){.path{padding:20px 16px 76px}.thin{gap:4px;margin-bottom:16px}.thin a{padding:0 8px}.thin li:not(.on) span{display:none}.thin .on{flex:none}.hub{grid-template-columns:1fr;row-gap:32px;margin:24px 0}.users{padding-top:0}.core{margin-top:0;padding:16px}.core ul{gap:12px;margin-top:12px}.core li{padding-top:12px}.agents ul::before,.users li:not(:last-child)::after,.users li:not(:last-child)::before{content:none}.core::before,.users li::before{left:32px;top:calc(100% + 5px);width:1px;height:21px}.core::after,.users li::after{left:29px;top:calc(100% + 19px);transform:rotate(135deg)}.copy{font-size:15px}.ask{padding-right:0}.map{--gap:22px;grid-template-columns:26px minmax(0,1fr) 24px 12px;gap:var(--gap) 8px;margin:20px 0 8px}.flow li{grid-area:auto/2}.flow li:first-child{grid-row:1}.flow li:nth-child(2){grid-row:2}.flow li:nth-child(3){grid-row:3}.flow li:nth-child(4){grid-row:4}.flow li:nth-child(5){grid-row:5}.flow li:nth-child(6){grid-row:6}.flow li+li::before{right:auto;left:32px;top:auto;bottom:calc(100% + 4px);width:1px;height:calc(var(--gap) - 8px)}.flow li+li::after{right:auto;left:29px;top:auto;bottom:calc(100% + 5px);transform:rotate(135deg)}.repeat{grid-area:1/1/6/2;height:auto;margin:40px -5px 40px 10px;border-width:1px 0 1px 1px}.repeat span{position:absolute;top:50%;left:-11px;padding:8px 0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg)}.repeat::after{right:0;bottom:-4px;border-width:1px 1px 0 0}.loop{grid-column:3;height:auto;margin:0;width:6px;border-width:1px 1px 1px 0}.loop span{left:8px;right:auto;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);white-space:nowrap}.software{grid-row:1/4}.factory{grid-row:4}.physical{grid-row:5/7}.back{grid-area:2/3/7/5;height:auto;margin:56px 0 40px 9px;border-width:0 1px 1px 0}.up{grid-column:4;place-self:center stretch;width:auto;height:1px;margin:0;border-width:1px 0 0}.to-software{grid-row:2;align-self:start;margin-top:56px}.to-factory{grid-row:4}.to-physical{grid-area:5/3/6/5;margin-left:9px}.back span{left:auto;right:-10px;top:22.6%;bottom:auto;padding:8px 0;writing-mode:vertical-rl;transform:translateY(-50%)}.up::before{left:0;top:-4px;transform:rotate(-45deg)}.art .wide{display:none}.art .tall{display:block}.art{flex:none}.strip{grid-template-columns:1fr}.strip div{display:grid;grid-template-columns:72px 1fr;padding:7px 10px;border-left:0;border-top:1px solid var(--line)}.strip div:first-child{border-top:0}.strip dt{padding-top:2px}.build,.three{grid-template-columns:1fr;gap:12px}.sides{grid-template-columns:1fr;gap:16px;margin-top:28px}.sides li{padding:18px 18px 20px;font-size:16px}.sides h3{font-size:26px}.detail{padding:18px 16px 20px}.detail dl{grid-template-columns:1fr;gap:2px}.detail dd{margin-bottom:12px}}@media screen and (min-width:901px) and (max-height:740px){.path{padding-top:16px;padding-bottom:16px}.thin{margin-bottom:22px}.art{margin:10px 0 8px}}.now{visibility:hidden}@media screen{[data-state="1"] .now{visibility:visible}[data-state="0"] :is(.s1,.s2,.s3),[data-state="1"] :is(.s2,.s3),[data-state="2"] .s3{visibility:hidden}.feeds[data-state="1"] :is(.s2,.s3){visibility:visible}}@media screen and (prefers-reduced-motion:no-preference){[data-play][data-state="1"] .s1{animation:wipe .6s var(--ease) both}[data-play][data-state="2"] :is(.l.b,rect.b){stroke-dasharray:1.05;animation:draw .6s var(--ease) both}[data-play][data-state="2"] .s2 :is(text,.h,.hair,.gap),[data-play][data-state="2"] :is(p,ol).s2{animation:fade .3s .3s both}[data-play][data-state="2"] .dot{animation:travel .9s .6s var(--ease) both}.simulate:is([data-state="2"],[data-state="3"]) .dot{animation:travel 1.6s .6s var(--ease) infinite both}[data-play][data-state="3"] .s3{animation:rise .3s ease-out both}[data-play][data-state="3"] .ask{animation-delay:.3s}.feeds[data-play][data-state="1"] .s2{animation:fade .4s .6s both}.feeds[data-play][data-state="1"] .s3{animation:rise .3s 1.1s ease-out both}.feeds[data-play][data-state="1"] .ask{animation-delay:1.4s}.feeds .l.b{stroke-dasharray:7 6;animation:flow .9s linear infinite}.feeds .l.b.solid{stroke-dasharray:none;animation:none}}@media screen and (prefers-reduced-motion:no-preference){.back,.repeat,.up{--x:linear-gradient(90deg, var(--rule) var(--on), transparent 0);--y:linear-gradient(var(--rule) var(--on), transparent 0);--sx:var(--p) 1px repeat-x;--sy:1px var(--p) repeat-y;border-color:transparent;background-origin:border-box;animation:.5s linear infinite}.repeat{--p:14px;--on:9px;animation-duration:.7s}.back,.up{--p:8px;--on:4px;animation-duration:.4s}.repeat{background:var(--y) 0 0/var(--sy),var(--x) 0 0/var(--sx),var(--y) 100% 0/var(--sy);background-origin:border-box;animation-name:over}.back{background:var(--y) 100% 0/var(--sy),var(--x) 0 100%/var(--sx);background-origin:border-box;animation-name:under}.up{background:var(--y) 0 0/var(--sy);background-origin:border-box;animation-name:up}}@media screen and (max-width:900px) and (prefers-reduced-motion:no-preference){.repeat{background:var(--x) 0 0/var(--sx),var(--y) 0 0/var(--sy),var(--x) 0 100%/var(--sx);background-origin:border-box;animation-name:over-tall}.back{background:var(--x) 0 100%/var(--sx),var(--y) 100% 0/var(--sy);background-origin:border-box;animation-name:under-tall}.up{background:var(--x) 0 0/var(--sx);background-origin:border-box;animation-name:leftward}}@keyframes over{to{background-position:0 calc(-1 * var(--p)),var(--p) 0,100% var(--p)}}@keyframes under{to{background-position:100% var(--p),calc(-1 * var(--p)) 100%}}@keyframes up{to{background-position:0 calc(-1 * var(--p))}}@keyframes over-tall{to{background-position:calc(-1 * var(--p)) 0,0 var(--p),var(--p) 100%}}@keyframes under-tall{to{background-position:var(--p) 100%,100% calc(-1 * var(--p))}}@keyframes leftward{to{background-position:calc(-1 * var(--p)) 0}}@keyframes wipe{from{clip-path:inset(-10px 100% -10px -10px)}to{clip-path:inset(-10px)}}@keyframes draw{from{stroke-dashoffset:1.05}to{stroke-dashoffset:0}}@keyframes flow{to{stroke-dashoffset:-13}}@keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(8px)}}@keyframes travel{0%{offset-distance:0%;opacity:1}85%{opacity:1}100%{offset-distance:calc(100% - 16px);opacity:0}}.nav{view-transition-name:nav}.row,.thin{view-transition-name:row}[data-move=zoom] .thin{view-transition-name:none}::view-transition-group(nav){z-index:1}::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation-duration:550ms;animation-timing-function:var(--ease)}[data-move=slide]::view-transition-new(root),[data-move=slide]::view-transition-old(root){mix-blend-mode:normal;animation-fill-mode:both}[data-move=slide]::view-transition-old(root){animation-name:slide-out}[data-move=slide]::view-transition-new(root){animation-name:slide-in}:is([data-move=zoom],[data-move=grow])::view-transition-old(root){animation-duration:220ms}:is([data-move=zoom],[data-move=grow])::view-transition-new(root){animation-duration:220ms;animation-delay:330ms;animation-fill-mode:both}@keyframes slide-out{to{transform:translateX(calc(var(--way,1) * -100%))}}@keyframes slide-in{from{transform:translateX(calc(var(--way,1) * 100%))}}@page{size:1440px 810px;margin:0}@media print{.nav{display:none}.detail,.page{height:810px;min-height:0;break-after:page;overflow:hidden}.page:last-of-type{break-after:auto}.path[hidden]{display:flex!important}.cover[hidden]{display:grid!important}.detail,.detail[hidden]{display:block!important;position:static;width:auto;max-height:none;margin:0;padding:72px;border:0}.detail dl{max-width:860px}}</style>
+<title>Scimplify</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/source-serif-4-normal-latin.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/source-serif-4-400-italic-latin.woff2) format('woff2')}@font-face{font-family:'IBM Plex Mono';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-400-italic-latin.woff2) format('woff2')}@font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(/fonts/newsreader-400-latin.woff2) format('woff2')}:root{--font-serif:'Source Serif 4',Georgia,serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;--gap:32px;--side:20px;--ease:cubic-bezier(0.22, 1, 0.36, 1)}*{box-sizing:border-box}body,html{margin:0;background:#fff}body{font:400 20px/1.6 var(--font-serif);color:#000;-webkit-font-smoothing:antialiased}.page{display:flex;flex-direction:column;min-height:100svh;max-width:calc(935px + 2 * var(--side));margin:0 auto;padding:var(--gap) var(--side) 0}h1{margin:0;text-align:center;font:600 68px/1.15 var(--font-serif);font-variant-caps:small-caps;letter-spacing:-.01em;color:#2c2b31}.desc{margin:20px 0 0;text-align:center;font-style:italic}.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:calc(1.5 * var(--gap))}.card{container-type:inline-size;display:flex;flex-direction:column;border:1px solid #000;color:inherit;text-decoration:none}a.card:focus-visible{outline:2px solid #386bff;outline-offset:2px}.panel{aspect-ratio:16/9;border-bottom:1px solid #000;background:#f8f8f8;overflow:hidden}.cover{display:grid;grid-template-columns:5fr 7fr;height:100%;background:#fff}.cover span{align-self:center;padding:0 8%;font:400 clamp(18px, 2.6vw, 27px)/1.1 Newsreader,Georgia,serif;color:#2c2b31}.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:48% 50%;border-left:1px solid #ececee}.art{display:block;width:100%;height:100%;object-fit:cover}.text{padding:16px 20px 20px}h2{margin:0;font:600 min(30px, 6.75cqw)/1.2 var(--font-serif);font-variant-caps:small-caps;letter-spacing:-.01em;transition:color .15s var(--ease)}a.card:hover h2{color:#888}.tags{margin:6px 0 0;font:italic 400 17px/1.5 var(--font-mono);color:#1a1a1a}.tags b{font-weight:400;color:#555}.foot{margin-top:auto;padding-top:calc(var(--gap) - 18px)}.foot-mark{display:flex;align-items:center;gap:16px}.foot-mark::after,.foot-mark::before{content:"";flex:1;border-top:1px solid #000}.foot-mark img{display:block;width:27px;height:36px}.site-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;padding:16px 0 24px;line-height:1.5}.sig{font-size:1.2em;color:#000;text-decoration:none;white-space:nowrap}.sig .x{display:inline-block;overflow:hidden;vertical-align:bottom;white-space:pre;transition:width 1.4s var(--ease),opacity .9s ease}.sig .x.gone{width:0!important;opacity:0}.social{display:flex;flex-wrap:wrap;gap:4px 20px}.social :is(a,a:visited){color:#1a1a1a;text-decoration:underline dotted #000;text-decoration-thickness:1px;text-underline-offset:0.2em}.social a:hover{color:#888}@media (max-width:799px){.grid{grid-template-columns:1fr;gap:32px}}@media (max-width:649px){:root{--gap:20px;--side:16px}body{font-size:19px;line-height:1.45}.page{padding-top:16px}h1{font-size:46px}.desc{margin-top:12px}h2{font-size:min(26px, 6.75cqw)}.tags{font-size:15.3px}.text{padding:12px 16px 16px}.foot{padding-top:calc(2 * var(--gap) - 18px)}.site-foot{flex-direction:column;padding:16px 0 20px;font-size:18px}.social{gap:4px 16px}}@media (prefers-reduced-motion:reduce){.sig .x,h2{transition:none}}</style>
 </head>
 <body>
-<main>
-<section class="cover page" aria-label="Cover">
-  <div class="cover-text">
-    <span class="label">Scimplify</span>
-    <div>
-      <h1>Closed loop Chemistry</h1>
-      <p class="summary">Tracing every batch from the factory back to the lab.</p>
-    </div>
-    <p class="by">Ritvik Varghese <span aria-hidden="true">/</span> 27 December 2026</p>
-  </div>
-  <div class="cover-art"><img src="img/cover.jpg" alt="A scientist in a cluttered lab holding a glowing flask"></div>
-</section>
+<main class="page">
+  <h1>Scimplify</h1>
+  <p class="desc">thoughts, ideas, plans for Scimplify.</p>
 
-<section class="path target page" data-last="1" aria-label="Assumed target" hidden>
-  <h2 class="big">Assumed target: Scimplify to IPO by 2030.</h2>
-  <p class="copy">Goal: Improve margins.<br>Areas of focus: Yield per batch, first batch right, output per person.</p>
-  <ul class="sides">
-    <li>
-      <h3>Spreading fixed cost</h3>
-      <p class="kind">Software AI</p>
-      <p>An open model with chemistry tools helps scientists plan routes and pick the next experiment. The same team carries more.</p>
-      <p class="moves"><span>MOVES</span> Revenue per employee</p>
-    </li>
-    <li>
-      <h3>Simulate a real factory</h3>
-      <p class="kind">Process model</p>
-      <p>A model of each plant reactor simulates the lab recipe and drafts the tech pack before the first batch runs.</p>
-      <p class="moves"><span>MOVES</span> Time to golden batch, reduced failures</p>
-    </li>
-    <li>
-      <h3>Yield gain</h3>
-      <p class="kind">Physical AI</p>
-      <p>Sensors record every batch. The best runs become the golden batch, the standard each new batch is checked against.</p>
-      <p class="moves"><span>MOVES</span> Yield per batch</p>
-    </li>
-  </ul>
-</section>
+  <div class="grid">
+    <a class="card" href="deck/">
+      <div class="panel"><div class="cover"><span>Closed loop Chemistry</span><img src="deck/img/cover.jpg" alt=""></div></div>
+      <div class="text">
+        <h2>Closed loop Chemistry</h2>
+        <p class="tags">deck<b>,</b> 8 pages<b>,</b> 27 December 2026</p>
+      </div>
+    </a>
 
-<section class="path target page" data-last="1" aria-label="Order flow" hidden>
-  <h2 class="big">Order flow</h2>
-  <p class="copy">Benchmarks: quality, quantity and price.</p>
-  <div class="map">
-    <p class="repeat"><span>repeat order</span></p>
-    <ol class="flow">
-      <li><h3><a href="#4">Enquiry</a></h3><p>Customer, inside sales</p><p class="makes">Quality, quantity and price</p></li>
-      <li><h3><a href="#5">Proof of concept</a></h3><p>Lab scientist</p><p class="makes">Notebook entries, test results</p></li>
-      <li><h3><a href="#5">Process development</a></h3><p>Lab scientist</p><p class="makes">The best conditions found in the lab</p></li>
-      <li><h3><a href="#6">Tech pack</a></h3><p>R&amp;D, tech transfer engineer</p><p class="makes">The recipe, specs and safety plan for the plant</p></li>
-      <li><h3><a href="#7">Plant selection</a></h3><p>Integrated manufacturing lead, Scinode</p><p class="makes">Shortlist of plants</p></li>
-      <li><h3><a href="#7">The reactor</a></h3><p>Partner plant</p><p class="makes">Demonstration, validation, pilot, then commercial batches</p></li>
-    </ol>
-    <p class="loop software"><span>Software AI: Scinode</span></p>
-    <p class="loop factory"><span>Simulate a real factory</span></p>
-    <p class="loop physical"><span>Physical AI</span></p>
-    <p class="back"><span>what does the plant send back today?</span></p>
-    <p class="up to-software" aria-hidden="true"></p>
-    <p class="up to-factory" aria-hidden="true"></p>
-    <p class="up to-physical" aria-hidden="true"></p>
+    <a class="card" href="https://ritvik.io/share/the-scimplify-brand">
+      <div class="panel"><img class="art" src="img/brand.jpg" alt=""></div>
+      <div class="text">
+        <h2>Building a global brand</h2>
+        <p class="tags">branding and marketing ideas</p>
+      </div>
+    </a>
   </div>
-</section>
 
-<section class="path page" data-last="1" aria-label="Scinode today" hidden>
-  <ol class="thin"><li class="on"><a href="#4" aria-label="Enquiry" aria-current="page"><span>Enquiry</span></a></li><li><a href="#5" aria-label="Proof of concept"><span>Proof of concept</span></a></li><li><a href="#5" aria-label="Process development"><span>Process development</span></a></li><li><a href="#6" aria-label="Tech pack"><span>Tech pack</span></a></li><li><a href="#7" aria-label="Plant selection"><span>Plant selection</span></a></li><li><a href="#7" aria-label="The reactor"><span>The reactor</span></a></li></ol>
-  <h2 class="big">Scinode today</h2>
-  <p class="copy">Scinode handles customer onboarding and plant matching.</p>
-  <div class="hub">
-    <div class="users">
-      <h3>Who uses it</h3>
-      <ul>
-        <li><h4>Customer</h4><p>Enters a need. Gets what Scimplify can do and who to talk to, within 24 hours.</p></li>
-        <li><h4>Manufacturer</h4><p>The partner plant's side.</p></li>
-        <li><h4>Researcher</h4><p>Independent labs post proposals.</p></li>
-      </ul>
-    </div>
-    <div class="core">
-      <h4>Scinode</h4>
-      <ul>
-        <li>Plant, process and batch data in one place</li>
-        <li>Hundreds of data points per factory, to match a product to a plant</li>
-        <li>Traces a batch's yield and quality from the factory back to the lab</li>
-      </ul>
-    </div>
-    <div class="agents">
-      <h3>Five agents</h3>
-      <p>Scinode calls in only the ones a request needs.</p>
-      <ul>
-        <li><h4>Manufacturing</h4></li>
-        <li><h4>R&amp;D</h4></li>
-        <li><h4>Quality and compliance</h4></li>
-        <li><h4>Regulatory</h4></li>
-        <li><h4>Logistics and supply chain</h4></li>
-      </ul>
-    </div>
+  <div class="foot">
+    <div class="foot-mark"><a href="https://ritvik.io/" aria-label="ritvik.io"><img src="/img/wizard.svg" width="27" height="36" alt=""></a></div>
+    <footer class="site-foot">
+      <a class="sig" href="https://ritvik.io/" aria-label="ritvik varghese, home"><span>ri</span><span class="x">tvik</span><span class="x">&nbsp;</span><span>var</span><span class="x">ghese</span></a>
+      <nav class="social" aria-label="elsewhere">
+        <a href="https://x.com/ritvikio" target="_blank" rel="noopener noreferrer">x</a>
+        <a href="https://www.linkedin.com/in/rivar/" target="_blank" rel="noopener noreferrer">linkedin</a>
+        <a href="https://github.com/ritvikvarghese" target="_blank" rel="noopener noreferrer">github</a>
+        <a href="https://www.youtube.com/@ritvikvarghese" target="_blank" rel="noopener noreferrer">youtube</a>
+        <a href="https://rivar.substack.com/" target="_blank" rel="noopener noreferrer">substack</a>
+      </nav>
+    </footer>
   </div>
-  <p class="source">Sensor pilot live at two partner plants. Sources: Tigerfeathers, 25 Sep 2026. PlasticsToday, 24 Nov 2026.</p>
-</section>
-
-<section class="path page scientists" data-last="3" aria-label="Closed loop experiments" hidden>
-  <ol class="thin"><li><a href="#4" aria-label="Enquiry"><span>Enquiry</span></a></li><li class="on"><a href="#5" aria-label="Proof of concept" aria-current="page"><span>Proof of concept</span></a></li><li class="on"><a href="#5" aria-label="Process development" aria-current="page"><span>Process development</span></a></li><li><a href="#6" aria-label="Tech pack"><span>Tech pack</span></a></li><li><a href="#7" aria-label="Plant selection"><span>Plant selection</span></a></li><li><a href="#7" aria-label="The reactor"><span>The reactor</span></a></li></ol>
-  <h2 class="big">Closed loop experiments</h2>
-  <p class="copy">Record every experiment. An open model with chemistry tools suggests the next one.</p>
-  <div class="art">
-<svg class="wide" viewBox="-1 -1 1298 262" style="--w:1298px" role="img" aria-label="Plan, run, measure and record. The record feeds an open weight model through its tools, and the model suggests the next plan. Record, the tools and the model are proposed.">
-<g class="s1">
-<rect class="g" x="640" y="18" width="270" height="64" rx="2"/><text class="n" x="652" y="39">Plan</text><text class="w now" x="652" y="57">Scientist</text><text class="m" x="652" y="73">The next experiment to try</text>
-<rect class="g" x="1026" y="18" width="270" height="64" rx="2"/><text class="n" x="1038" y="39">Run</text><text class="w" x="1038" y="57">Scientist</text><text class="m" x="1038" y="73">A notebook entry</text>
-<rect class="g" x="1026" y="173" width="270" height="64" rx="2"/><text class="n" x="1038" y="194">Measure</text><text class="w" x="1038" y="212">Scientist</text><text class="m" x="1038" y="228">A test result</text>
-<path class="l g" d="M914 50 H1022"/><path class="h g" d="M1017 46 L1022 50 L1017 54"/>
-<path class="l g" d="M1161 86 V169"/><path class="h g" d="M1157 164 L1161 169 L1165 164"/>
-<path class="l g dash" d="M1022 205 H968"/>
-</g>
-<g class="s2">
-<text class="w" x="652" y="57">Scientist accepts or rejects</text>
-<rect class="b" x="640" y="173" width="270" height="64" rx="2" pathLength="1"/><text class="n" x="652" y="194">Record</text><text class="w" x="652" y="212">Scientist</text><text class="m" x="652" y="228">One row per experiment, failures included</text>
-<text class="w" x="36" y="8">Tools it calls</text>
-<rect class="b" x="36" y="18" width="220" height="48" rx="2" pathLength="1"/><text class="n" x="48" y="38">Route planning</text><text class="w" x="48" y="56">AiZynthFinder, Reaxys</text>
-<rect class="b" x="36" y="75" width="220" height="48" rx="2" pathLength="1"/><text class="n" x="48" y="95">Next experiment</text><text class="w" x="48" y="113">BayBE</text>
-<rect class="b" x="36" y="132" width="220" height="48" rx="2" pathLength="1"/><text class="n" x="48" y="152">Past experiments</text><text class="w" x="48" y="170">Scimplify's own record</text>
-<rect class="b" x="36" y="189" width="220" height="48" rx="2" pathLength="1"/><text class="n" x="48" y="209">Molecule data and safety</text><text class="w" x="48" y="227">PubChem, RDKit</text>
-<rect class="b" x="300" y="18" width="280" height="219" rx="2" pathLength="1"/><text class="n" style="font-size:22px" x="316" y="113">Open weight model</text><text class="w" x="316" y="135">Runs inside Scimplify</text><text class="m" x="316" y="154">Suggests the route and the next experiment</text>
-<path class="l b" d="M260 42 H296" pathLength="1"/><path class="h b" d="M291 38 L296 42 L291 46"/>
-<path class="l b" d="M260 99 H296" pathLength="1"/><path class="h b" d="M291 95 L296 99 L291 103"/>
-<path class="l b" d="M260 156 H296" pathLength="1"/><path class="h b" d="M291 152 L296 156 L291 160"/>
-<path class="l b" d="M260 213 H296" pathLength="1"/><path class="h b" d="M291 209 L296 213 L291 217"/>
-<path class="l b" d="M584 50 H636" pathLength="1"/><path class="h b" d="M631 46 L636 50 L631 54"/>
-<path class="l b" d="M968 205 H914" pathLength="1"/><path class="h b" d="M919 201 L914 205 L919 209"/>
-<path class="l b" d="M775 241 V248 Q775 256 767 256 H14 Q6 256 6 248 V164 Q6 156 14 156 H32" pathLength="1"/><path class="h b" d="M27 152 L32 156 L27 160"/>
-<circle class="dot" r="4.5" style="offset-path:path('M775 241 V248 Q775 256 767 256 H14 Q6 256 6 248 V164 Q6 156 14 156 H32')"/>
-</g>
-</svg>
-<svg class="tall" viewBox="-1 -1 360 702" style="--w:360px" role="img" aria-label="Plan, run, measure and record. The record feeds an open weight model through its tools, and the model suggests the next plan. Record, the tools and the model are proposed.">
-<g class="s1">
-<rect class="g" x="0" y="0" width="318" height="64" rx="2"/><text class="n" x="12" y="21">Plan</text><text class="w now" x="12" y="39">Scientist</text><text class="m" x="12" y="55">The next experiment to try</text>
-<rect class="g" x="0" y="92" width="318" height="64" rx="2"/><text class="n" x="12" y="113">Run</text><text class="w" x="12" y="131">Scientist</text><text class="m" x="12" y="147">A notebook entry</text>
-<rect class="g" x="0" y="184" width="318" height="64" rx="2"/><text class="n" x="12" y="205">Measure</text><text class="w" x="12" y="223">Scientist</text><text class="m" x="12" y="239">A test result</text>
-<path class="l g" d="M40 68 V88"/><path class="h g" d="M36 83 L40 88 L44 83"/>
-<path class="l g" d="M40 160 V180"/><path class="h g" d="M36 175 L40 180 L44 175"/>
-<path class="l g dash" d="M40 250 V260"/>
-</g>
-<g class="s2">
-<text class="w" x="12" y="39">Scientist accepts or rejects</text>
-<rect class="b" x="0" y="276" width="318" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="297">Record</text><text class="w" x="12" y="315">Scientist</text><text class="m" x="12" y="331">One row per experiment, failures included</text>
-<path class="l b" d="M40 260 V272" pathLength="1"/><path class="h b" d="M36 267 L40 272 L44 267"/>
-<text class="w" x="28" y="370">Tools it calls</text>
-<rect class="b" x="28" y="380" width="262" height="48" rx="2" pathLength="1"/><text class="n" x="40" y="400">Route planning</text><text class="w" x="40" y="418">AiZynthFinder, Reaxys</text>
-<rect class="b" x="28" y="436" width="262" height="48" rx="2" pathLength="1"/><text class="n" x="40" y="456">Next experiment</text><text class="w" x="40" y="474">BayBE</text>
-<rect class="b" x="28" y="492" width="262" height="48" rx="2" pathLength="1"/><text class="n" x="40" y="512">Past experiments</text><text class="w" x="40" y="530">Scimplify's own record</text>
-<rect class="b" x="28" y="548" width="262" height="48" rx="2" pathLength="1"/><text class="n" x="40" y="568">Molecule data and safety</text><text class="w" x="40" y="586">PubChem, RDKit</text>
-<rect class="b" x="0" y="616" width="318" height="84" rx="2" pathLength="1"/><text class="n" style="font-size:22px" x="16" y="644">Open weight model</text><text class="w" x="16" y="666">Runs inside Scimplify</text><text class="m" x="16" y="685">Suggests the route and the next experiment</text>
-<path class="l b" d="M294 404 H304 V612" pathLength="1"/><path class="h b" d="M300 607 L304 612 L308 607"/>
-<path class="l b" d="M294 460 H304" pathLength="1"/><path class="l b" d="M294 516 H304" pathLength="1"/><path class="l b" d="M294 572 H304" pathLength="1"/>
-<path class="l b" d="M10 344 V508 Q10 516 18 516 H24" pathLength="1"/><path class="h b" d="M19 512 L24 516 L19 520"/>
-<path class="l b" d="M322 658 H342 V32 H322" pathLength="1"/><path class="h b" d="M327 28 L322 32 L327 36"/>
-<circle class="dot" r="4.5" style="offset-path:path('M10 344 V508 Q10 516 18 516 H24')"/>
-</g>
-</svg>
-  </div>
-  <p class="note now">Today most of what a lab learns stays in a notebook.</p>
-  <ol class="build three s2"><li>Record every experiment, failures included</li><li>Open model with chem tools</li><li>Fine-tuned model with Scimplify's own experiment data</li></ol>
-  <div class="aside s3">
-    <h3>Periodic Labs</h3>
-    <p>Periodic Labs runs this loop with robots: labs that work 24 hours a day, and Neon, a model built on Kimi K2.6 open weights and trained on its own lab data. Scimplify can run the same loop with scientists instead.</p>
-  </div>
-</section>
-
-<section class="path page simulate" data-last="3" aria-label="Simulate a real factory" hidden>
-  <ol class="thin"><li><a href="#4" aria-label="Enquiry"><span>Enquiry</span></a></li><li><a href="#5" aria-label="Proof of concept"><span>Proof of concept</span></a></li><li><a href="#5" aria-label="Process development"><span>Process development</span></a></li><li class="on"><a href="#6" aria-label="Tech pack" aria-current="page"><span>Tech pack</span></a></li><li><a href="#7" aria-label="Plant selection"><span>Plant selection</span></a></li><li><a href="#7" aria-label="The reactor"><span>The reactor</span></a></li></ol>
-  <h2 class="big">Simulate a real factory</h2>
-  <p class="copy">Simulate the reactor first, so the first batch holds fewer surprises.</p>
-  <div class="art">
-<svg class="wide" viewBox="-1 -1 1298 317" style="--w:1298px" role="img" aria-label="The reaction from the lab and the reactor from the plant feed a reactor model, which gives five answers. Real batches correct the model.">
-<g class="s1">
-<rect class="g" x="0" y="0" width="330" height="124" rx="2"/><text class="n" x="12" y="21">Reaction, from the lab</text><text class="w" x="12" y="39">Lab scientist</text><circle class="bul" cx="15" cy="57" r="1.5"/><text class="m" x="24" y="61">Recipe</text><circle class="bul" cx="15" cy="73" r="1.5"/><text class="m" x="24" y="77">Speed and heat</text><circle class="bul" cx="15" cy="89" r="1.5"/><text class="m" x="24" y="93">Safe limits</text><circle class="bul" cx="15" cy="105" r="1.5"/><text class="m" x="24" y="109">Physical behaviour</text>
-<rect class="g" x="0" y="138" width="330" height="124" rx="2"/><text class="n" x="12" y="159">Reactor, from the plant</text><text class="w" x="12" y="177">Partner plant</text><circle class="bul" cx="15" cy="195" r="1.5"/><text class="m" x="24" y="199">Size and material</text><circle class="bul" cx="15" cy="211" r="1.5"/><text class="m" x="24" y="215">Mixing</text><circle class="bul" cx="15" cy="227" r="1.5"/><text class="m" x="24" y="231">Heating and cooling</text><circle class="bul" cx="15" cy="243" r="1.5"/><text class="m" x="24" y="247">Limits and sensors</text>
-</g>
-<g class="s2">
-<rect class="g" x="470" y="251" width="330" height="64" rx="2"/><text class="n" x="482" y="272">Real batches</text><text class="w" x="482" y="290">Partner plant</text><text class="m" x="482" y="306">What the vessel really did</text>
-<rect class="b" x="470" y="99" width="330" height="64" rx="2" pathLength="1"/><text class="n" x="482" y="120">Reactor model</text><text class="w" x="482" y="138">Tech transfer engineer</text><text class="m" x="482" y="154">Tracks where the heat and material go</text>
-<path class="l b" d="M334 62 H420 V131 H466" pathLength="1"/><path class="h b" d="M461 127 L466 131 L461 135"/>
-<path class="l b" d="M334 200 H420 V131" pathLength="1"/>
-<path class="l b" d="M804 131 H896" pathLength="1"/><path class="h b" d="M891 127 L896 131 L891 135"/>
-<rect class="b" x="900" y="25" width="396" height="212" rx="2" pathLength="1"/>
-<text class="n" x="916" y="53">Temperature curve to expect</text><path class="l hair" d="M916 67 H1280"/>
-<text class="n" x="916" y="95">Shortest safe adding time</text><path class="l hair" d="M916 109 H1280"/>
-<text class="n" x="916" y="137">Cooling margin</text><path class="l hair" d="M916 151 H1280"/>
-<text class="n" x="916" y="179">Fit or no fit, per reactor</text><path class="l hair" d="M916 193 H1280"/>
-<text class="n" x="916" y="221">A first draft of the tech pack</text>
-<path class="l b" d="M635 247 V221" pathLength="1"/><path class="l b" d="M635 197 V171" pathLength="1"/><path class="h b" d="M631 172 L635 167 L639 172"/>
-<text class="w" text-anchor="middle" x="635" y="213">corrects the model</text>
-<circle class="dot" r="4.5" style="offset-path:path('M635 247 V171')"/>
-</g>
-</svg>
-<svg class="tall" viewBox="-1 -1 360 639" style="--w:360px" role="img" aria-label="The reaction from the lab and the reactor from the plant feed a reactor model, which gives five answers. Real batches correct the model.">
-<g class="s1">
-<rect class="g" x="20" y="0" width="318" height="124" rx="2"/><text class="n" x="32" y="21">Reaction, from the lab</text><text class="w" x="32" y="39">Lab scientist</text><circle class="bul" cx="35" cy="57" r="1.5"/><text class="m" x="44" y="61">Recipe</text><circle class="bul" cx="35" cy="73" r="1.5"/><text class="m" x="44" y="77">Speed and heat</text><circle class="bul" cx="35" cy="89" r="1.5"/><text class="m" x="44" y="93">Safe limits</text><circle class="bul" cx="35" cy="105" r="1.5"/><text class="m" x="44" y="109">Physical behaviour</text>
-<rect class="g" x="20" y="152" width="318" height="124" rx="2"/><text class="n" x="32" y="173">Reactor, from the plant</text><text class="w" x="32" y="191">Partner plant</text><circle class="bul" cx="35" cy="209" r="1.5"/><text class="m" x="44" y="213">Size and material</text><circle class="bul" cx="35" cy="225" r="1.5"/><text class="m" x="44" y="229">Mixing</text><circle class="bul" cx="35" cy="241" r="1.5"/><text class="m" x="44" y="245">Heating and cooling</text><circle class="bul" cx="35" cy="257" r="1.5"/><text class="m" x="44" y="261">Limits and sensors</text>
-<path class="l g dash" d="M16 62 H4 V212"/><path class="l g dash" d="M60 278 V288"/>
-</g>
-<g class="s2">
-<rect class="g" x="20" y="571" width="318" height="64" rx="2"/><text class="n" x="32" y="592">Real batches</text><text class="w" x="32" y="610">Partner plant</text><text class="m" x="32" y="626">What the vessel really did</text>
-<rect class="b" x="20" y="304" width="318" height="64" rx="2" pathLength="1"/><text class="n" x="32" y="325">Reactor model</text><text class="w" x="32" y="343">Tech transfer engineer</text><text class="m" x="32" y="359">Tracks where the heat and material go</text>
-<path class="l b" d="M4 212 V336 H16" pathLength="1"/><path class="h b" d="M11 332 L16 336 L11 340"/>
-<path class="l b" d="M60 288 V300" pathLength="1"/><path class="h b" d="M56 295 L60 300 L64 295"/>
-<path class="l b" d="M60 372 V392" pathLength="1"/><path class="h b" d="M56 387 L60 392 L64 387"/>
-<text class="n" x="32" y="416">Temperature curve to expect</text><path class="l hair" d="M32 426 H338"/>
-<text class="n" x="32" y="447">Shortest safe adding time</text><path class="l hair" d="M32 457 H338"/>
-<text class="n" x="32" y="478">Cooling margin</text><path class="l hair" d="M32 488 H338"/>
-<text class="n" x="32" y="509">Fit or no fit, per reactor</text><path class="l hair" d="M32 519 H338"/>
-<text class="n" x="32" y="540">A first draft of the tech pack</text>
-<path class="l b" d="M342 603 H354 V336 H342" pathLength="1"/><path class="h b" d="M347 332 L342 336 L347 340"/>
-<circle class="dot" r="4.5" style="offset-path:path('M342 603 H354 V336 H342')"/>
-</g>
-</svg>
-  </div>
-  <p class="note s3">Covers heat, mixing, crystallisation and filtration. Each needs its own lab measurements.</p>
-  <div class="aside s3">
-    <h3>What it is</h3>
-    <p>A hybrid model. Physics equations track heat, mixing, crystals and filtering through the batch, and a small machine learning layer learns the gap between those equations and what real batches actually did. Each partner reactor gets its own measured profile, stored in Scinode.</p>
-  </div>
-</section>
-
-<section class="path page" data-last="3" aria-label="The batch record" hidden>
-  <ol class="thin"><li><a href="#4" aria-label="Enquiry"><span>Enquiry</span></a></li><li><a href="#5" aria-label="Proof of concept"><span>Proof of concept</span></a></li><li><a href="#5" aria-label="Process development"><span>Process development</span></a></li><li><a href="#6" aria-label="Tech pack"><span>Tech pack</span></a></li><li><a href="#7" aria-label="Plant selection"><span>Plant selection</span></a></li><li class="on"><a href="#7" aria-label="The reactor" aria-current="page"><span>The reactor</span></a></li></ol>
-  <h2 class="big">The batch record</h2>
-  <p class="copy">Capturing and timestamping every batch to increase yield and reduce failures.</p>
-  <div class="art">
-<svg class="wide" viewBox="-1 -1 1298 278" style="--w:1298px" role="img" aria-label="Tech pack, reactor sensors, batch sheet and result join in one linked batch record, then batches are compared and the recipe is tightened.">
-<g class="s1">
-<rect class="g" x="0" y="0" width="306" height="64" rx="2"/><text class="n" x="12" y="21">Tech pack</text><text class="w" x="12" y="39">R&amp;D, tech transfer engineer</text><text class="m" x="12" y="55">What should happen, with ranges</text>
-<rect class="g" x="330" y="0" width="306" height="64" rx="2"/><text class="n" x="342" y="21">Reactor sensors</text><text class="w" x="342" y="39">Partner plant</text><text class="m now" x="342" y="55">Vessel readings, unrecorded</text>
-<rect class="g" x="660" y="0" width="306" height="64" rx="2"/><text class="n" x="672" y="21">Batch sheet</text><text class="w" x="672" y="39">Operator</text><text class="m" x="672" y="55">Steps, conditions per batch</text>
-<rect class="g" x="990" y="0" width="306" height="64" rx="2"/><text class="n" x="1002" y="21">Result</text><text class="w" x="1002" y="39">Plant QC</text><text class="m" x="1002" y="55">Yield, purity, in a lab register and the CoA</text>
-<path class="l g" d="M153 68 V84"/><path class="l g dash" d="M483 68 V84"/><path class="l g dash" d="M813 68 V84"/><path class="l g dash" d="M1143 68 V84"/>
-</g>
-<g class="s2">
-<text class="m" x="342" y="55">Vessel readings, recorded</text>
-<rect class="g" x="534" y="212" width="228" height="64" rx="2"/><text class="n" x="546" y="233">Scientist checks</text><text class="w" x="546" y="251">R&amp;D scientist</text><text class="m" x="546" y="267">Real or coincidence</text>
-<rect class="g" x="801" y="212" width="228" height="64" rx="2"/><text class="n" x="813" y="233">Tighter recipe</text><text class="w" x="813" y="251">R&amp;D, tech transfer engineer</text><text class="m" x="813" y="267">Revised tech pack, QA approved</text>
-<rect class="g" x="1068" y="212" width="228" height="64" rx="2"/><text class="n" x="1080" y="233">Outcome</text><text class="w" x="1080" y="251">Less yield spread,</text><text class="m" x="1080" y="267">fewer failed batches</text>
-<path class="l g" d="M766 244 H797"/><path class="h g" d="M792 240 L797 244 L792 248"/>
-<path class="l g" d="M1033 244 H1064"/><path class="h g" d="M1059 240 L1064 244 L1059 248"/>
-<rect class="b" x="0" y="108" width="1296" height="64" rx="2" pathLength="1"/><text class="n" text-anchor="middle" x="648" y="129">Linked time-stamped batch records</text><text class="w" text-anchor="middle" x="648" y="147">Scinode</text><text class="m" text-anchor="middle" x="648" y="163">Plant, reactor, batch, step, time</text>
-<path class="l b" d="M153 84 V104" pathLength="1"/><path class="h b" d="M149 99 L153 104 L157 99"/>
-<path class="l b" d="M483 84 V104" pathLength="1"/><path class="h b" d="M479 99 L483 104 L487 99"/>
-<path class="l b" d="M813 84 V104" pathLength="1"/><path class="h b" d="M809 99 L813 104 L817 99"/>
-<path class="l b" d="M1143 84 V104" pathLength="1"/><path class="h b" d="M1139 99 L1143 104 L1147 99"/>
-<rect class="b" x="0" y="212" width="228" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="233">Golden batch model</text><text class="w" x="12" y="251">Machine learning</text><text class="m" x="12" y="267">Finds what the best batches share</text>
-<rect class="b" x="267" y="212" width="228" height="64" rx="2" pathLength="1"/><text class="n" x="279" y="233">Finding</text><text class="w" x="279" y="251">The model</text><text class="m" x="279" y="267">Which settings drive yield</text>
-<path class="l b" d="M232 244 H263" pathLength="1"/><path class="h b" d="M258 240 L263 244 L258 248"/>
-<path class="l b" d="M499 244 H530" pathLength="1"/><path class="h b" d="M525 240 L530 244 L525 248"/>
-<path class="l b" d="M114 176 V208" pathLength="1"/><path class="h b" d="M110 203 L114 208 L118 203"/>
-</g>
-</svg>
-<svg class="tall" viewBox="-1 -1 360 838" style="--w:360px" role="img" aria-label="Tech pack, reactor sensors, batch sheet and result join in one linked batch record, then batches are compared and the recipe is tightened.">
-<g class="s1">
-<rect class="g" x="0" y="0" width="318" height="64" rx="2"/><text class="n" x="12" y="21">Tech pack</text><text class="w" x="12" y="39">R&amp;D, tech transfer engineer</text><text class="m" x="12" y="55">What should happen, with ranges</text>
-<rect class="g" x="0" y="76" width="318" height="64" rx="2"/><text class="n" x="12" y="97">Reactor sensors</text><text class="w" x="12" y="115">Partner plant</text><text class="m now" x="12" y="131">Vessel readings, unrecorded</text>
-<rect class="g" x="0" y="152" width="318" height="64" rx="2"/><text class="n" x="12" y="173">Batch sheet</text><text class="w" x="12" y="191">Operator</text><text class="m" x="12" y="207">Steps, conditions per batch</text>
-<rect class="g" x="0" y="228" width="318" height="64" rx="2"/><text class="n" x="12" y="249">Result</text><text class="w" x="12" y="267">Plant QC</text><text class="m" x="12" y="283">Yield, purity, in a lab register and the CoA</text>
-<path class="l g" d="M322 32 H334"/><path class="l g dash" d="M322 108 H334"/><path class="l g dash" d="M322 184 H334"/><path class="l g dash" d="M322 260 H334"/>
-</g>
-<g class="s2">
-<text class="m" x="12" y="131">Vessel readings, recorded</text>
-<rect class="g" x="0" y="596" width="318" height="64" rx="2"/><text class="n" x="12" y="617">Scientist checks</text><text class="w" x="12" y="635">R&amp;D scientist</text><text class="m" x="12" y="651">Real or coincidence</text>
-<rect class="g" x="0" y="684" width="318" height="64" rx="2"/><text class="n" x="12" y="705">Tighter recipe</text><text class="w" x="12" y="723">R&amp;D, tech transfer engineer</text><text class="m" x="12" y="739">Revised tech pack, QA approved</text>
-<rect class="g" x="0" y="772" width="318" height="64" rx="2"/><text class="n" x="12" y="793">Outcome</text><text class="w" x="12" y="811">Less yield spread,</text><text class="m" x="12" y="827">fewer failed batches</text>
-<path class="l g" d="M40 664 V680"/><path class="h g" d="M36 675 L40 680 L44 675"/>
-<path class="l g" d="M40 752 V768"/><path class="h g" d="M36 763 L40 768 L44 763"/>
-<rect class="b" x="0" y="328" width="318" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="349">Linked time-stamped batch records</text><text class="w" x="12" y="367">Scinode</text><text class="m" x="12" y="383">Plant, reactor, batch, step, time</text>
-<path class="l b" d="M334 32 H346 V360 H322" pathLength="1"/><path class="h b" d="M327 356 L322 360 L327 364"/>
-<path class="l b" d="M334 108 H346" pathLength="1"/><path class="l b" d="M334 184 H346" pathLength="1"/><path class="l b" d="M334 260 H346" pathLength="1"/>
-<rect class="b" x="0" y="420" width="318" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="441">Golden batch model</text><text class="w" x="12" y="459">Machine learning</text><text class="m" x="12" y="475">Finds what the best batches share</text>
-<rect class="b" x="0" y="508" width="318" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="529">Finding</text><text class="w" x="12" y="547">The model</text><text class="m" x="12" y="563">Which settings drive yield</text>
-<path class="l b" d="M40 488 V504" pathLength="1"/><path class="h b" d="M36 499 L40 504 L44 499"/>
-<path class="l b" d="M40 576 V592" pathLength="1"/><path class="h b" d="M36 587 L40 592 L44 587"/>
-<path class="l b" d="M40 396 V416" pathLength="1"/><path class="h b" d="M36 411 L40 416 L44 411"/>
-</g>
-</svg>
-  </div>
-  <div class="pair s3">
-  <div class="aside">
-    <h3>What it is</h3>
-    <p>A golden batch model. It lines up the sensor curves of every batch, finds what the highest yield batches had in common, and learns to predict a running batch's yield from its first hours.</p>
-  </div>
-  <div class="aside">
-    <h3>I've built this at small scale</h3>
-    <p>For my robot arm I recorded 195 runs, servo positions and camera frames on one clock, and trained a model on them. A linked batch record is the same idea for a reactor: what it sensed and what the operator did, on one clock.</p>
-    <a class="ref" href="https://ritvik.io/training-my-first-robot">ritvik.io/training-my-first-robot</a>
-  </div>
-  </div>
-</section>
-
-<section class="path page feeds" data-last="1" aria-label="The full loop" hidden>
-  <h2 class="big">The full loop</h2>
-  <div class="art row">
-<svg class="wide" viewBox="-1 -1 1298 424" style="--w:1298px" role="img" aria-label="The page 01 row in grey. The linked batch record feeds plant selection, the tech pack, the reactor model, process development and the enquiry.">
-<g class="s1">
-<rect class="g" x="0" y="0" width="196" height="84" rx="2"/><text class="n" style="font-size:19px" x="12" y="28">Enquiry</text><text class="w" x="12" y="50">Customer, inside sales</text><text class="m" x="12" y="69">Quality, quantity, price</text>
-<rect class="g" x="220" y="0" width="196" height="84" rx="2"/><text class="n" style="font-size:19px" x="232" y="28">Proof of concept</text><text class="w" x="232" y="50">Lab scientist</text><text class="m" x="232" y="69">Notebook, test results</text>
-<rect class="g" x="440" y="0" width="196" height="84" rx="2"/><text class="n" style="font-size:19px" x="452" y="28">Process development</text><text class="w" x="452" y="50">Lab scientist</text><text class="m" x="452" y="69">Best lab conditions</text>
-<rect class="g" x="660" y="0" width="196" height="84" rx="2"/><text class="n" style="font-size:19px" x="672" y="28">Tech pack</text><text class="w" x="672" y="50">R&amp;D, transfer engineer</text><text class="m" x="672" y="69">Recipe, specs, safety plan</text>
-<rect class="g" x="880" y="0" width="196" height="84" rx="2"/><text class="n" style="font-size:19px" x="892" y="28">Plant selection</text><text class="w" x="892" y="50">Manufacturing lead, Scinode</text><text class="m" x="892" y="69">Shortlist of plants</text>
-<rect class="g" x="1100" y="0" width="196" height="84" rx="2"/><text class="n" style="font-size:19px" x="1112" y="28">The reactor</text><text class="w" x="1112" y="50">Partner plant</text><text class="m" x="1112" y="69">The batches</text>
-<path class="l g" d="M199 42 H217"/><path class="h g" d="M212 38 L217 42 L212 46"/>
-<path class="l g" d="M419 42 H437"/><path class="h g" d="M432 38 L437 42 L432 46"/>
-<path class="l g" d="M639 42 H657"/><path class="h g" d="M652 38 L657 42 L652 46"/>
-<path class="l g" d="M859 42 H877"/><path class="h g" d="M872 38 L877 42 L872 46"/>
-<path class="l g" d="M1079 42 H1097"/><path class="h g" d="M1092 38 L1097 42 L1092 46"/>
-</g>
-<g class="s2">
-<rect class="b" x="1060" y="200" width="236" height="64" rx="2" pathLength="1"/><text class="n" x="1072" y="221">Batch record</text><text class="w" x="1072" y="239">Scinode</text><text class="m" x="1072" y="255">Linked records, golden batch model</text>
-<rect class="b" x="660" y="250" width="196" height="64" rx="2" pathLength="1"/><text class="n" x="672" y="271">Reactor model</text><text class="w" x="672" y="289">Physics plus machine learning</text><text class="m" x="672" y="305">Tested before the first batch</text>
-<rect class="b" x="440" y="250" width="196" height="64" rx="2" pathLength="1"/><text class="n" x="452" y="271">Open model with tools</text><text class="w" x="452" y="289">Runs inside Scimplify</text><text class="m" x="452" y="305">Suggests the next experiment</text>
-<path class="l b" d="M1198 88 V196"/><path class="h b" d="M1194 191 L1198 196 L1202 191"/>
-<path class="l b" d="M1056 212 H978 V88"/><path class="h b" d="M974 93 L978 88 L982 93"/>
-<path class="l b" d="M1056 228 H806 V88"/><path class="h b" d="M802 93 L806 88 L810 93"/>
-<path class="l b" d="M1056 257 H860"/><path class="h b" d="M865 253 L860 257 L865 261"/>
-<path class="l b" d="M1166 268 V370 H538 V318"/><path class="h b" d="M534 323 L538 318 L542 323"/>
-<path class="l b" d="M1230 268 V420 H98 V88"/><path class="h b" d="M94 93 L98 88 L102 93"/>
-<path class="l b solid" d="M710 246 V88"/><path class="h b" d="M706 93 L710 88 L714 93"/>
-<path class="l b solid" d="M836 246 V150 H950 V88"/><path class="h b" d="M946 93 L950 88 L954 93"/>
-<path class="l b solid" d="M538 246 V88"/><path class="h b" d="M534 93 L538 88 L542 93"/>
-<text class="w" x="702" y="160" text-anchor="end">draft tech packs</text>
-<text class="w" x="848" y="142">selection filter</text>
-<text class="w" x="554" y="362">what scaled and what did not</text>
-<text class="w" x="114" y="412">quotes from real outcomes</text>
-<circle class="dot" r="4.5" style="offset-path:path('M1056 212 H978 V88')"/>
-</g>
-</svg>
-<svg class="tall" viewBox="-1 -1 360 756" style="--w:360px" role="img" aria-label="The page 01 row in grey. The linked batch record feeds plant selection, the tech pack, the reactor model, process development and the enquiry.">
-<g class="s1">
-<rect class="g" x="0" y="0" width="280" height="64" rx="2"/><text class="n" x="12" y="21">Enquiry</text><text class="w" x="12" y="39">Customer, inside sales</text><text class="m" x="12" y="55">Quality, quantity, price</text>
-<rect class="g" x="0" y="86" width="280" height="64" rx="2"/><text class="n" x="12" y="107">Proof of concept</text><text class="w" x="12" y="125">Lab scientist</text><text class="m" x="12" y="141">Notebook, test results</text>
-<rect class="g" x="0" y="172" width="280" height="64" rx="2"/><text class="n" x="12" y="193">Process development</text><text class="w" x="12" y="211">Lab scientist</text><text class="m" x="12" y="227">Best lab conditions</text>
-<rect class="g" x="0" y="258" width="280" height="64" rx="2"/><text class="n" x="12" y="279">Tech pack</text><text class="w" x="12" y="297">R&amp;D, transfer engineer</text><text class="m" x="12" y="313">Recipe, specs, safety plan</text>
-<rect class="g" x="0" y="344" width="280" height="64" rx="2"/><text class="n" x="12" y="365">Plant selection</text><text class="w" x="12" y="383">Manufacturing lead, Scinode</text><text class="m" x="12" y="399">Shortlist of plants</text>
-<rect class="g" x="0" y="430" width="280" height="64" rx="2"/><text class="n" x="12" y="451">The reactor</text><text class="w" x="12" y="469">Partner plant</text><text class="m" x="12" y="485">The batches</text>
-<path class="l g" d="M40 68 V82"/><path class="h g" d="M36 77 L40 82 L44 77"/>
-<path class="l g" d="M40 154 V168"/><path class="h g" d="M36 163 L40 168 L44 163"/>
-<path class="l g" d="M40 240 V254"/><path class="h g" d="M36 249 L40 254 L44 249"/>
-<path class="l g" d="M40 326 V340"/><path class="h g" d="M36 335 L40 340 L44 335"/>
-<path class="l g" d="M40 412 V426"/><path class="h g" d="M36 421 L40 426 L44 421"/>
-</g>
-<g class="s2">
-<rect class="b" x="0" y="516" width="280" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="537">Batch record</text><text class="w" x="12" y="555">Scinode</text><text class="m" x="12" y="571">Linked records, golden batch model</text>
-<rect class="b" x="0" y="602" width="280" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="623">Reactor model</text><text class="w" x="12" y="641">Physics plus machine learning</text><text class="m" x="12" y="657">Tested before the first batch</text>
-<rect class="b" x="0" y="688" width="280" height="64" rx="2" pathLength="1"/><text class="n" x="12" y="709">Open model with tools</text><text class="w" x="12" y="727">Runs inside Scimplify</text><text class="m" x="12" y="743">Suggests the next experiment</text>
-<path class="l b" d="M40 670 V684"/><path class="h b" d="M36 679 L40 684 L44 679"/>
-<path class="l b" d="M40 498 V512"/><path class="h b" d="M36 507 L40 512 L44 507"/>
-<path class="l b" d="M284 526 H292 V376 H284"/><path class="h b" d="M289 372 L284 376 L289 380"/>
-<path class="l b" d="M284 540 H302 V290 H284"/><path class="h b" d="M289 286 L284 290 L289 294"/>
-<path class="l b" d="M284 554 H312 V204 H284"/><path class="h b" d="M289 200 L284 204 L289 208"/>
-<path class="l b" d="M284 568 H338 V32 H284"/><path class="h b" d="M289 28 L284 32 L289 36"/>
-<path class="l b" d="M40 584 V598"/><path class="h b" d="M36 593 L40 598 L44 593"/>
-<text class="w" x="0" y="0" text-anchor="middle" transform="translate(321 380) rotate(90)">what scaled and what did not</text>
-<text class="w" x="0" y="0" text-anchor="middle" transform="translate(347 300) rotate(90)">quotes from real outcomes</text>
-<circle class="dot" r="4.5" style="offset-path:path('M284 526 H292 V376 H284')"/>
-</g>
-</svg>
-  </div>
-</section>
 </main>
 
-<nav class="nav" aria-label="Pages">
-  <button type="button" id="prev" aria-label="Previous page">&larr;</button>
-  <span id="count" aria-live="polite"></span>
-  <button type="button" id="next" aria-label="Next page">&rarr;</button>
-</nav>
-
-<script>const pages=[...document.querySelectorAll(".page")];const prev=document.getElementById("prev"),next=document.getElementById("next");const root=document.documentElement;const calm=matchMedia("(prefers-reduced-motion: reduce)");const FIRST=2,LAST=pages.length-1;let at=0,state=1;let opened=null;const last=i=>Number(pages[i].dataset.last||1);const detail=()=>pages[at].nextElementSibling?.matches(".detail")?pages[at].nextElementSibling:null;function render(play){pages.forEach((p,n)=>{p.hidden=n!==at});pages[at].dataset.state=state;pages[at].toggleAttribute("data-play",play);document.getElementById("count").textContent=`${at+1} / ${pages.length}`;prev.disabled=at===0;next.disabled=at===LAST&&state===last(at);history.replaceState(null,"",`#${at+1}`)}function closeDetail(){document.querySelectorAll(".detail").forEach(d=>{d.hidden=true})}const boxFor=i=>opened||pages[FIRST].querySelector(`a[href="#${i+1}"]`).closest("li");function turn(to,way){const from=at,forward=way>0;at=to;const still=calm.matches||!document.startViewTransition;state=still||!forward?last(to):last(to)>1?0:1;const swap=()=>{render(false);scrollTo(0,0)};if(still)return swap();const pair=[from,to];const move=Math.min(from,to)<FIRST?"slide":pair.includes(FIRST)?"zoom":pair.includes(LAST)?"grow":"slide";let ends=[];if(move==="zoom"){const page=from===FIRST?to:from;ends=[boxFor(page),pages[page].querySelector("h2")];if(from!==FIRST)ends.reverse();ends[0].style.viewTransitionName="zoom"}root.dataset.move=move;root.style.setProperty("--way",way);const change=document.startViewTransition(()=>{if(ends[0]){ends[0].style.viewTransitionName="";ends[1].style.viewTransitionName="zoom"}swap()});change.ready.catch(()=>{});change.finished.finally(()=>{if(ends[1])ends[1].style.viewTransitionName="";if(at===to&&state===0){state=1;render(true)}})}function step(way){closeDetail();const to=state+way;if(to>=1&&to<=last(at)&&!calm.matches){state=to;return render(way>0)}if(way<0&&opened){turn(FIRST,-1);opened=null;return}if(way>0)opened=null;if(pages[at+way])turn(at+way,way)}function toggleDetail(){const d=detail();if(!d)return;d.hidden=!d.hidden;if(!d.hidden)d.focus()}function fromAddress(){closeDetail();opened=null;at=Math.min(Math.max((parseInt(location.hash.slice(1),10)||1)-1,0),LAST);state=calm.matches?last(at):1;render(true);scrollTo(0,0)}prev.onclick=()=>step(-1);next.onclick=()=>step(1);document.querySelectorAll(".strip").forEach(s=>{s.onclick=toggleDetail});pages[FIRST].querySelectorAll("a").forEach(a=>{a.onclick=e=>{e.preventDefault();opened=a.closest("li");turn(Number(a.hash.slice(1))-1,1)}});document.querySelectorAll(".thin a").forEach(a=>{a.onclick=e=>{e.preventDefault();const to=Number(a.hash.slice(1))-1;if(to===at)return;closeDetail();opened=null;turn(to,Math.sign(to-at))}});addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();step(-1)}if(e.key==="d"||e.key==="D")toggleDetail();if(e.key==="Escape")closeDetail()});addEventListener("hashchange",fromAddress);fromAddress()</script>
+<script>(()=>{const sig=document.querySelector(".sig");if(!sig||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const xs=[...sig.querySelectorAll(".x")];const fold=on=>xs.forEach(x=>x.classList.toggle("gone",on));let t;const measure=()=>{xs.forEach(x=>{x.style.width=""});xs.forEach(x=>{x.style.width=x.scrollWidth+"px"})};document.fonts.ready.then(()=>{measure();matchMedia("(max-width: 649px)").addEventListener("change",measure);new IntersectionObserver(([e])=>{clearTimeout(t);if(e.intersectionRatio===1)t=setTimeout(()=>fold(true),600);else if(!e.isIntersecting){xs.forEach(x=>{x.style.transition="none"});fold(false);sig.offsetWidth;xs.forEach(x=>{x.style.transition=""})}},{threshold:[0,1]}).observe(sig)});sig.addEventListener("mouseenter",()=>{clearTimeout(t);fold(false)});sig.addEventListener("mouseleave",()=>fold(true));sig.addEventListener("focus",()=>{clearTimeout(t);fold(false)});sig.addEventListener("blur",()=>fold(true))})()</script>
 </body>
 </html>
